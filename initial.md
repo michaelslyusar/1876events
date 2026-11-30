@@ -1,4 +1,4 @@
-Build a polished, production-ready one-page website for **1876 Banquets & Conference Center**, an event and meeting venue located at **1876 Robertson Road, Ottawa, Ontario, Canada**.
+Build a polished, production-ready one-page website for **1876 Banquets & Conference Centre**, an event and meeting venue located at **1876 Robertson Road, Ottawa, Ontario, Canada**.
 
 The website will be used as the venue’s official web presence and linked from Google Business Profile, local directories, social media, and corporate outreach emails.
 
@@ -93,7 +93,7 @@ Large elegant:
 **1876**
 
 Small uppercase:
-**BANQUETS & CONFERENCE CENTER**
+**BANQUETS & CONFERENCE CENTRE**
 
 Strong typography should be one of the main design features.
 
@@ -165,7 +165,7 @@ Example message:
 
 **Designed for the way you gather.**
 
-1876 Banquets & Conference Center offers flexible spaces for professional meetings, training sessions, conferences and private events in Ottawa West.
+1876 Banquets & Conference Centre offers flexible spaces for professional meetings, training sessions, conferences and private events in Ottawa West.
 
 Emphasize convenience, flexibility and professional presentation rather than exaggerated luxury.
 
@@ -393,7 +393,7 @@ Include:
 
 **1876**
 
-Banquets & Conference Center
+Banquets & Conference Centre
 
 1876 Robertson Road  
 Ottawa, Ontario
@@ -504,7 +504,7 @@ Implement proper SEO structure.
 
 Page title:
 
-**1876 Banquets & Conference Center | Event & Meeting Space Ottawa**
+**1876 Banquets & Conference Centre | Event & Meeting Space Ottawa**
 
 Meta description should mention:
 

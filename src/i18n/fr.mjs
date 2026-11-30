@@ -26,7 +26,7 @@ export const fr = {
     "Meeting & Event Space in Ottawa West | 1876": "Salles de réunion et d’événements à Ottawa Ouest | 1876",
     "Flexible meeting, training and event space in Ottawa West. Free parking, Wi-Fi, configurable rooms and recurring corporate bookings at 1876 Robertson Road.":
       "Salles de réunion, de formation et d’événements à Ottawa Ouest. Stationnement et Wi-Fi gratuits, salles modulables, réservations récurrentes au 1876, ch. Robertson.",
-    "Banquets & Conference Center": "Centre de banquets et de conférences",
+    "Banquets & Conference Centre": "Centre de banquets et de conférences",
     "Skip to content": "Aller au contenu",
     "{name}, back to top": "{name}, retour en haut",
     "{name}, home": "{name}, accueil",
@@ -68,8 +68,8 @@ export const fr = {
     "Meeting room set classroom-style with a projection screen": "Salle de réunion disposée en salle de classe, avec écran de projection",
     "Tables facing a projection screen in a meeting room": "Tables face à un écran de projection dans une salle de réunion",
     "Flexible space for meetings, training and events": "Des salles modulables pour réunions, formations et événements",
-    "1876 Banquets & Conference Center offers flexible room rentals for corporate meetings, training sessions, workshops, conferences and private events. Located in Bells Corners, our venue is convenient for teams coming from Nepean, Kanata and across Ottawa":
-      "Le 1876 Banquets & Conference Center propose la location de salles modulables pour réunions d’affaires, formations, ateliers, conférences et événements privés. Situé à Bells Corners, il est facile d’accès pour les équipes de Nepean, de Kanata et de tout Ottawa",
+    "1876 Banquets & Conference Centre offers flexible room rentals for corporate meetings, training sessions, workshops, conferences and private events. Located in Bells Corners, our venue is convenient for teams coming from Nepean, Kanata and across Ottawa":
+      "Le 1876 Banquets & Conference Centre propose la location de salles modulables pour réunions d’affaires, formations, ateliers, conférences et événements privés. Situé à Bells Corners, il est facile d’accès pour les équipes de Nepean, de Kanata et de tout Ottawa",
     "{n} sq. ft.": "{n} pi²",
     "sq. ft.": "pi²",
     "{n} sq. ft. of event space, drawn to the same scale. Layouts show a typical setup, not exact floor plans. We arrange tables and seating to suit your event.":
@@ -214,7 +214,7 @@ export const fr = {
     Other: "Autre",
 
     // FAQ
-    "Where is 1876 Banquets & Conference Center located?": "Où se trouve le 1876 Banquets & Conference Center ?",
+    "Where is 1876 Banquets & Conference Centre located?": "Où se trouve le 1876 Banquets & Conference Centre ?",
     "We are located at 1876 Robertson Road in Bells Corners, Ottawa West, conveniently accessible from Nepean and Kanata.":
       "Nous sommes situés au 1876, chemin Robertson, à Bells Corners, dans l’ouest d’Ottawa, facilement accessibles depuis Nepean et Kanata.",
     "Is parking available?": "Le stationnement est-il offert ?",

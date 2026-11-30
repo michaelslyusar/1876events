@@ -224,7 +224,7 @@ export const landingPages = [
     features: ["parking", "door", "layout", "wifi"],
     faqs: [
       {
-        q: "Where is 1876 Banquets & Conference Center located?",
+        q: "Where is 1876 Banquets & Conference Centre located?",
         a: "We are located at 1876 Robertson Road in Bells Corners, Ottawa West, conveniently accessible from Nepean and Kanata.",
       },
       { q: "Is parking available?", a: "Yes, free on-site parking is available for venue guests." },
