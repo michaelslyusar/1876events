@@ -1,5 +1,5 @@
 // ---------------------------------------------------------------------------
-// 1876 Banquets & Conference Center: all editable site content lives here.
+// 1876 Banquets & Conference Centre: all editable site content lives here.
 // Landing-page copy lives in src/pages.mjs.
 // Change a value, run `npm run build`, and redeploy.
 //
@@ -8,9 +8,9 @@
 // ---------------------------------------------------------------------------
 
 export const site = {
-  name: "1876 Banquets & Conference Center",
+  name: "1876 Banquets & Conference Centre",
   shortName: "1876",
-  tagline: "Banquets & Conference Center",
+  tagline: "Banquets & Conference Centre",
   domain: "https://www.1876events.ca", // canonical domain, no trailing slash
   email: "events.1876@owomanagement.ca",
   phone: "", // e.g. "+1 613 555 0100". Leave empty to hide it everywhere.
@@ -32,11 +32,11 @@ export const site = {
     placeUrl: "https://maps.app.goo.gl/jydEQYhPAHUhreHn7",
     // Opens Google Maps directions to the venue.
     directionsUrl:
-      "https://www.google.com/maps/dir/?api=1&destination=1876+Banquets+%26+Conference+Center%2C+1876+Robertson+Road%2C+Ottawa%2C+ON",
+      "https://www.google.com/maps/dir/?api=1&destination=1876+Banquets+%26+Conference+Centre%2C+1876+Robertson+Road%2C+Ottawa%2C+ON",
     // Embedded map. To use the official embed, open Google Maps > Share >
     // Embed a map, and paste the iframe's src here.
     embedUrl:
-      "https://www.google.com/maps?q=1876+Banquets+%26+Conference+Center,+1876+Robertson+Road,+Ottawa,+ON&output=embed",
+      "https://www.google.com/maps?q=1876+Banquets+%26+Conference+Centre,+1876+Robertson+Road,+Ottawa,+ON&output=embed",
   },
 
   // Official profiles only. Leave a value empty to hide that link.
@@ -240,7 +240,7 @@ export const eventTypes = [
 // accessibility answers until management confirms them.
 export const faqs = [
   {
-    q: "Where is 1876 Banquets & Conference Center located?",
+    q: "Where is 1876 Banquets & Conference Centre located?",
     a: "We are located at 1876 Robertson Road in Bells Corners, Ottawa West, conveniently accessible from Nepean and Kanata.",
   },
   { q: "Is parking available?", a: "Yes, free on-site parking is available for venue guests." },

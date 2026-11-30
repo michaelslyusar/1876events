@@ -1,6 +1,6 @@
 # 1876events.ca
 
-Website for 1876 Banquets & Conference Center. Static HTML/CSS/JS built by a short Node script (no dependencies), plus one serverless function on Vercel for the inquiry form.
+Website for 1876 Banquets & Conference Centre. Static HTML/CSS/JS built by a short Node script (no dependencies), plus one serverless function on Vercel for the inquiry form.
 
 ```
 npm run dev      # build and preview at http://localhost:4173 (the form works too)

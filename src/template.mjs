@@ -492,7 +492,7 @@ const homeBody = (ctx, t) => {
     <div class="wrap">
       <div class="section-head">
         <h2 class="h2" id="spaces-title">${t("Flexible space for meetings, training and events")}</h2>
-        <p class="lead">${t("1876 Banquets & Conference Center offers flexible room rentals for corporate meetings, training sessions, workshops, conferences and private events. Located in Bells Corners, our venue is convenient for teams coming from Nepean, Kanata and across Ottawa")}</p>
+        <p class="lead">${t("1876 Banquets & Conference Centre offers flexible room rentals for corporate meetings, training sessions, workshops, conferences and private events. Located in Bells Corners, our venue is convenient for teams coming from Nepean, Kanata and across Ottawa")}</p>
       </div>
 
       <figure class="scale reveal">
