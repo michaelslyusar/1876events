@@ -12,7 +12,7 @@ export const site = {
   shortName: "1876",
   tagline: "Banquets & Conference Centre",
   domain: "https://www.1876events.ca", // canonical domain, no trailing slash
-  email: "events.1876@owomanagement.ca",
+  email: "events@owomanagement.ca",
   phone: "", // e.g. "+1 613 555 0100". Leave empty to hide it everywhere.
 
   address: {
