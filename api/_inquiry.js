@@ -125,8 +125,19 @@ export async function handleInquiry({ method, body, ip = "", json = true, env = 
     }
   }
 
+  // Check settings before anything is recorded, so a misconfigured server never
+  // turns the visitor's retry into a silent "duplicate".
+  const dryRun = env.INQUIRY_DRY_RUN === "1";
+  const useEmail = Boolean(env.RESEND_API_KEY && env.INQUIRY_FROM);
+  if (!dryRun && !env.SHEETS_WEBHOOK_URL && !useEmail) {
+    console.error("Inquiry form: set SHEETS_WEBHOOK_URL, or RESEND_API_KEY and INQUIRY_FROM.");
+    return fail(500, `Our form isn't available right now. Please email ${site.email}.`);
+  }
+
   // The same inquiry sent twice (double tap, resubmitted page) is accepted once.
-  if (isDuplicate([data.email.toLowerCase(), data.eventDate, data.message].join("|"))) return reply(200, { ok: true });
+  // Every failure below removes the key again, so the visitor's retry really sends.
+  const dupKey = [data.email.toLowerCase(), data.eventDate, data.message].join("|");
+  if (isDuplicate(dupKey)) return reply(200, { ok: true });
 
   const rows = Object.entries(LABELS).filter(([k]) => data[k]).map(([k, label]) => [label, data[k]]);
   for (const [k, v] of Object.entries(utm)) rows.push([k, v]);
@@ -137,16 +148,10 @@ export async function handleInquiry({ method, body, ip = "", json = true, env = 
     .join("")}</table>`;
   const lead = { ...data, ...utm, receivedAt: new Date().toISOString() };
 
-  if (env.INQUIRY_DRY_RUN === "1") {
+  if (dryRun) {
     console.log(`\n[inquiry: dry run, not sent]\nSubject: ${subject}\n${text}\n`);
     return reply(200, { ok: true });
   }
-  const useEmail = Boolean(env.RESEND_API_KEY && env.INQUIRY_FROM);
-  if (!env.SHEETS_WEBHOOK_URL && !useEmail) {
-    console.error("Inquiry form: set SHEETS_WEBHOOK_URL, or RESEND_API_KEY and INQUIRY_FROM.");
-    return fail(500, `Our form isn't available right now. Please email ${site.email}.`);
-  }
-
   // Google Sheet (Apps Script web app). The script appends the row and emails the team.
   // Apps Script answers 200 even when the script fails, so only {"ok":true} counts.
   if (env.SHEETS_WEBHOOK_URL) {
@@ -179,7 +184,7 @@ export async function handleInquiry({ method, body, ip = "", json = true, env = 
       if (!r.ok || !out || out.ok !== true) throw new Error(`Apps Script ${r.status}: ${JSON.stringify(out)}`);
     } catch (err) {
       console.error("Inquiry form: Google Sheet failed.", err);
-      recent.clear(); // let the visitor retry
+      recent.delete(dupKey); // let the visitor retry
       return fail(502, `Your inquiry didn't send. Please try again, or email ${site.email}.`);
     }
   }
@@ -196,7 +201,7 @@ export async function handleInquiry({ method, body, ip = "", json = true, env = 
       console.error("Inquiry form: email failed.", err);
       // If the sheet already has it (and the script emailed the team), don't ask for a resend.
       if (!env.SHEETS_WEBHOOK_URL) {
-        recent.clear(); // let the visitor retry
+        recent.delete(dupKey); // let the visitor retry
         return fail(502, `Your inquiry didn't send. Please try again, or email ${site.email}.`);
       }
     }
