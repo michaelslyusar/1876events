@@ -2,7 +2,12 @@
 // preview server (build.mjs). Files starting with "_" are not deployed as routes.
 //
 // Environment variables (set them in Vercel > Project > Settings > Environment Variables):
-//   RESEND_API_KEY        required in production; https://resend.com API key
+//   SHEETS_WEBHOOK_URL    Google Apps Script web app URL (ends in /exec). Each inquiry is
+//                         POSTed there as JSON; the visitor sees the confirmation only
+//                         after the script answers {"ok":true}.
+//   SHEETS_SECRET         optional; sent as "secret" so the script can reject other senders
+//   RESEND_API_KEY        optional if SHEETS_WEBHOOK_URL is set; https://resend.com API key
+//                         (at least one of the two must be set in production)
 //   INQUIRY_FROM          sender, on a domain verified in Resend,
 //                         e.g. "1876 Website <inquiries@1876events.ca>"
 //   INQUIRY_TO            optional; defaults to site.email in src/content.mjs
@@ -133,12 +138,53 @@ export async function handleInquiry({ method, body, ip = "", json = true, env = 
   const lead = { ...data, ...utm, receivedAt: new Date().toISOString() };
 
   if (env.INQUIRY_DRY_RUN === "1") {
-    console.log(`\n[inquiry: dry run, not emailed]\nSubject: ${subject}\n${text}\n`);
-  } else {
-    if (!env.RESEND_API_KEY || !env.INQUIRY_FROM) {
-      console.error("Inquiry form: RESEND_API_KEY and INQUIRY_FROM must be set.");
-      return fail(500, `Our form isn't available right now. Please email ${site.email}.`);
+    console.log(`\n[inquiry: dry run, not sent]\nSubject: ${subject}\n${text}\n`);
+    return reply(200, { ok: true });
+  }
+  const useEmail = Boolean(env.RESEND_API_KEY && env.INQUIRY_FROM);
+  if (!env.SHEETS_WEBHOOK_URL && !useEmail) {
+    console.error("Inquiry form: set SHEETS_WEBHOOK_URL, or RESEND_API_KEY and INQUIRY_FROM.");
+    return fail(500, `Our form isn't available right now. Please email ${site.email}.`);
+  }
+
+  // Google Sheet (Apps Script web app). The script appends the row and emails the team.
+  // Apps Script answers 200 even when the script fails, so only {"ok":true} counts.
+  if (env.SHEETS_WEBHOOK_URL) {
+    const sheetLead = {
+      name: data.name,
+      email: data.email,
+      company: data.company,
+      phone: data.phone,
+      eventDate: /^\d{4}-\d{2}-\d{2}$/.test(data.eventDate) ? data.eventDate : "",
+      dateFlexible: Boolean(body.dateUndecided),
+      guests: data.guests,
+      room: data.space,
+      eventType: data.eventType,
+      message: data.message,
+      language: lang,
+      page: data.page,
+      ...utm,
+      receivedAt: lead.receivedAt,
+      ...(env.SHEETS_SECRET && { secret: env.SHEETS_SECRET }),
+    };
+    try {
+      const r = await fetchImpl(env.SHEETS_WEBHOOK_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(sheetLead),
+        redirect: "follow", // Apps Script answers with a redirect to the result
+        signal: AbortSignal.timeout(15000),
+      });
+      const out = await r.json().catch(() => null);
+      if (!r.ok || !out || out.ok !== true) throw new Error(`Apps Script ${r.status}: ${JSON.stringify(out)}`);
+    } catch (err) {
+      console.error("Inquiry form: Google Sheet failed.", err);
+      recent.clear(); // let the visitor retry
+      return fail(502, `Your inquiry didn't send. Please try again, or email ${site.email}.`);
     }
+  }
+
+  if (useEmail) {
     try {
       const r = await fetchImpl("https://api.resend.com/emails", {
         method: "POST",
@@ -148,12 +194,15 @@ export async function handleInquiry({ method, body, ip = "", json = true, env = 
       if (!r.ok) throw new Error(`Resend ${r.status}: ${await r.text()}`);
     } catch (err) {
       console.error("Inquiry form: email failed.", err);
-      recent.clear(); // let the visitor retry
-      return fail(502, `Your inquiry didn't send. Please try again, or email ${site.email}.`);
+      // If the sheet already has it (and the script emailed the team), don't ask for a resend.
+      if (!env.SHEETS_WEBHOOK_URL) {
+        recent.clear(); // let the visitor retry
+        return fail(502, `Your inquiry didn't send. Please try again, or email ${site.email}.`);
+      }
     }
   }
 
-  // Optional CRM hand-off. A failure here doesn't fail the inquiry, which was already emailed.
+  // Optional CRM hand-off. A failure here doesn't fail the inquiry, which was already delivered.
   if (env.CRM_WEBHOOK_URL) {
     try {
       await fetchImpl(env.CRM_WEBHOOK_URL, {

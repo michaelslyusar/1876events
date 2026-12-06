@@ -129,8 +129,24 @@ const noJsFr = await handleInquiry({ method: "POST", body: { name: "B", email: "
 let limited;
 for (let i = 0; i < 7; i++) limited = await send({ name: "R", email: `r${i}@example.com`, elapsed: 5000 }, { ip: "198.51.100.9" });
 const unconfigured = await handleInquiry({ method: "POST", body: { name: "A", email: "b@example.com", elapsed: 5000 }, ip: "198.51.100.5", env: {} });
+// Google Sheet (Apps Script) path, with a stand-in for the script.
+const sheetEnv = { SHEETS_WEBHOOK_URL: "https://script.example/exec", SHEETS_SECRET: "s3cret" };
+const sent = [];
+const fakeScript = (answer) => async (url, opts) => {
+  sent.push({ url, body: JSON.parse(opts.body) });
+  return new Response(JSON.stringify(answer), { status: 200, headers: { "Content-Type": "application/json" } });
+};
+const sheetBody = { name: "S", email: "s@example.com", space: "Fitzroy Room", dateUndecided: "yes", message: "Sheet", elapsed: 5000 };
+const sheetOk = await handleInquiry({ method: "POST", body: sheetBody, ip: "198.51.100.10", env: sheetEnv, fetchImpl: fakeScript({ ok: true }) });
+const sheetNo = await handleInquiry({ method: "POST", body: { ...sheetBody, email: "s2@example.com" }, ip: "198.51.100.11", env: sheetEnv, fetchImpl: fakeScript({ ok: false }) });
+const sheetRetry = await handleInquiry({ method: "POST", body: { ...sheetBody, email: "s2@example.com" }, ip: "198.51.100.11", env: sheetEnv, fetchImpl: fakeScript({ ok: true }) });
 console.log = log;
+const row = sent[0]?.body || {};
 const expect = (name, cond) => { if (!cond) fail("api/inquiry", name); };
+expect("sheet: accepted when script answers ok", sheetOk.status === 200 && sheetOk.json.ok);
+expect("sheet: payload matches the script's fields", row.room === "Fitzroy Room" && row.dateFlexible === true && row.eventDate === "" && row.secret === "s3cret" && !("website" in row));
+expect("sheet: script answering ok:false fails the inquiry", sheetNo.status === 502 && !sheetNo.json.ok);
+expect("sheet: visitor can retry after a failure", sheetRetry.status === 200 && sheetRetry.json.ok && sent.length === 3);
 expect("valid inquiry accepted", ok.status === 200 && ok.json.ok);
 expect("duplicate accepted once", dup.status === 200 && dup.json.ok);
 expect("invalid fields rejected with 422", bad.status === 422 && bad.json.fields.name && bad.json.fields.email);
