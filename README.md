@@ -76,7 +76,7 @@ Spam protection: a hidden honeypot field, a minimum time on the form, a per-addr
 | `SHEETS_SECRET` | recommended | Shared secret; the script should reject posts without it |
 | `RESEND_API_KEY` | yes* | API key from Resend |
 | `INQUIRY_FROM` | with Resend | Sender on a domain verified in Resend, e.g. `1876 Website <inquiries@1876events.ca>` |
-| `INQUIRY_TO` | no | Recipient; defaults to `site.email` (`events.1876@owomanagement.ca`) |
+| `INQUIRY_TO` | no | Recipient; defaults to `site.email` (`events@owomanagement.ca`) |
 | `TURNSTILE_SECRET_KEY` | no | Turns on Cloudflare Turnstile; also set `site.form.turnstileSiteKey` |
 | `CRM_WEBHOOK_URL` | no | Each inquiry is also POSTed here as JSON (for a CRM or Zapier/Make) |
 
