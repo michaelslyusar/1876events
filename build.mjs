@@ -1,7 +1,7 @@
 // Builds the site into dist/. No dependencies.
 //   node build.mjs          build once
 //   node build.mjs --serve  build, then preview at http://localhost:4173
-//                           (the inquiry form works too; without RESEND_API_KEY
+//                           (the inquiry form works too; without RESEND_API_KEY or SHEETS_WEBHOOK_URL
 //                           it prints submissions to this terminal instead of emailing)
 
 import { mkdir, rm, cp, writeFile, readFile, stat } from "node:fs/promises";
@@ -51,7 +51,7 @@ console.log(`Built dist/ (${pages.length} pages)`);
 if (process.argv.includes("--serve")) {
   const types = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".jpg": "image/jpeg", ".png": "image/png", ".webp": "image/webp", ".xml": "application/xml", ".txt": "text/plain", ".woff2": "font/woff2" };
   const exists = (p) => stat(p).then((s) => s.isFile(), () => false);
-  const env = { ...process.env, INQUIRY_DRY_RUN: process.env.RESEND_API_KEY ? process.env.INQUIRY_DRY_RUN : "1" };
+  const env = { ...process.env, INQUIRY_DRY_RUN: process.env.RESEND_API_KEY || process.env.SHEETS_WEBHOOK_URL ? process.env.INQUIRY_DRY_RUN : "1" };
 
   createServer(async (req, res) => {
     const url = new URL(req.url, "http://x");
