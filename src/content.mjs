@@ -55,7 +55,7 @@ export const site = {
     endpoint: "/api/inquiry",
     // Optional Cloudflare Turnstile spam check. Set the public site key here and
     // TURNSTILE_SECRET_KEY on the server; leave empty to rely on the built-in checks.
-    turnstileSiteKey: "",
+    turnstileSiteKey: "0x4AAAAAAGixn-SWDcDgwPXA",
   },
 
   // Leave IDs empty until the accounts exist. Nothing loads while they are empty.
