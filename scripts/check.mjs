@@ -129,6 +129,7 @@ const noJsFr = await handleInquiry({ method: "POST", body: { name: "B", email: "
 let limited;
 for (let i = 0; i < 7; i++) limited = await send({ name: "R", email: `r${i}@example.com`, elapsed: 5000 }, { ip: "198.51.100.9" });
 const unconfigured = await handleInquiry({ method: "POST", body: { name: "A", email: "b@example.com", elapsed: 5000 }, ip: "198.51.100.5", env: {} });
+const unconfiguredRetry = await handleInquiry({ method: "POST", body: { name: "A", email: "b@example.com", elapsed: 5000 }, ip: "198.51.100.5", env: {} });
 // Google Sheet (Apps Script) path, with a stand-in for the script.
 const sheetEnv = { SHEETS_WEBHOOK_URL: "https://script.example/exec", SHEETS_SECRET: "s3cret" };
 const sent = [];
@@ -156,6 +157,7 @@ expect("no-JS post redirects to /inquiry-received/", noJs.status === 303 && noJs
 expect("rate limit after 5 in 10 minutes", limited.status === 429);
 expect("French no-JS post redirects to /fr/demande-recue/", noJsFr.status === 303 && noJsFr.headers.Location === "/fr/demande-recue/");
 expect("missing email settings fail safely", unconfigured.status === 500 && !unconfigured.json.ok);
+expect("retry after a settings failure is not treated as a duplicate", unconfiguredRetry.status === 500 && !unconfiguredRetry.json.ok);
 
 for (const w of warn) console.log("warn  " + w);
 for (const p of problems) console.log("FAIL  " + p);
